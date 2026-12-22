@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROSTER. Winning pump.fun wallets, one import</title>
+<meta name="description" content="A daily list of pump.fun wallets with a record of taking profit. Copy it, import it in pump.fun and get an alert when they buy.">
+<meta property="og:title" content="ROSTER"><meta property="og:description" content="A daily list of pump.fun wallets with a record of taking profit. One import."><meta property="og:image" content="/brand/launch.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/icon.png"><link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css">
+<style>
+.hero{height:100svh;min-height:660px;display:flex;flex-direction:column}
+.top{padding:clamp(12px,1.5vw,22px) var(--gut) 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:clamp(12px,1.3vw,20px)}
+.row p{max-width:33em;font-size:clamp(16px,1.35vw,20px);line-height:1.42;flex:1 1 20em}
+.act{display:flex;gap:10px}.copy{min-width:13.2em}
+.photo{position:relative;flex:1;min-height:0;margin-top:clamp(8px,1vw,16px)}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+canvas#c:focus-visible{outline-offset:-5px}
+.card{position:absolute;left:0;top:0;background:var(--ink);color:#fff;padding:14px 18px 15px;width:min(252px,60vw);visibility:hidden}
+.card b{display:block;font:900 30px/1 Anybody;font-stretch:150%;letter-spacing:-.03em}
+.card a{display:inline-block;margin:5px 0 8px}
+.card dl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:0}.card dd{margin:0;font-weight:700;text-align:right}.card p{margin:8px 0 0}
+
+.list{background:#fff}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 30px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;margin-top:30px;font-variant-numeric:tabular-nums}
+th{text-align:right;padding:0;border-bottom:3px solid var(--ink)}
+th button{border:0;height:46px;padding:0 10px;width:100%;justify-content:flex-end}
+th button[aria-sort]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+td{white-space:nowrap;padding:7px 10px;text-align:right;border-bottom:1px solid #cfd4e4}
+td:nth-child(2){text-align:left}th:nth-child(2) button{justify-content:flex-start}
+td:first-child{font:900 20px/1 Anybody;font-stretch:130%;width:84px}
+td canvas{vertical-align:middle;margin-right:12px}
+.more{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+.moves{display:grid;grid-template-columns:1fr 1fr;padding:0}
+.moves>div{padding:clamp(46px,6vw,92px) var(--gut);color:#fff}
+.in1{background:var(--green)}.out1{background:var(--wine)}
+.squad{display:flex;flex-wrap:wrap;gap:16px 14px;margin:28px 0 0;padding:0;list-style:none}
+.squad li{width:92px;font-size:14px;line-height:1.25}.squad a{display:block}.squad canvas{display:block;margin-bottom:5px}
+.squad .why{width:auto;display:flex;align-items:center;gap:12px;font-size:16px;flex:1 1 230px}.squad .why canvas{margin:0;flex:none}
+
+.res{background:var(--sky)}
+.big{font-size:clamp(46px,10.4vw,158px);line-height:.95;margin-top:18px}
+.res .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;margin-top:34px}
+.res ol{margin:8px 0 0;padding:0;list-style:none}.res li{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding:9px 0;font-variant-numeric:tabular-nums}
+.res h3{margin:0;font-size:20px}
+
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 44px;margin:36px 0 0;padding:0;list-style:none}
+.rules b{display:block;font-size:21px;line-height:1.25;margin-bottom:5px}
+
+.exp{background:var(--ink);color:#fff}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 44px;margin-top:36px}
+.ways h3{margin:0 0 4px;font-size:22px}.ways p{margin-bottom:18px}
+.ways .hot{color:var(--ink)}
+@media(max-width:760px){.row{display:block}.act{margin-top:12px;gap:8px}.copy{min-width:0;flex:1.25;padding:0 10px}.act input{flex:1;width:auto;padding:0 10px}
+ .moves,.rules,.ways,.res .cols{grid-template-columns:1fr}th:nth-child(4),td:nth-child(4){display:none}td,th button{padding-left:4px;padding-right:4px}td:first-child{width:52px;font-size:16px}td canvas{margin-right:7px}td{font-size:16px}}
+</style></head><body>
+<main>
+<div class="hero">
+ <nav class="bar"><a class="name" href="/">ROSTER</a><a href="#today">Today’s roster</a><a href="#result">Results</a><a href="#export">Export</a><a href="/docs">Docs</a><a data-x hidden>X</a></nav>
+ <div class="top">
+  <h1><span id="n"></span> wallets.<br>One import.</h1>
+  <div class="row"><p>ROSTER picks pump.fun wallets with a record of taking profit. Copy the list, import it in pump.fun and get an alert when they buy.</p>
+  <div class="act"><button class="copy hot" id="copy">Copy the roster</button><label class="sr" for="q">Find a wallet</label><input id="q" placeholder="Find a wallet" autocomplete="off" spellcheck="false"></div></div>
+ </div>
+ <div class="photo" id="photo"><canvas id="c" tabindex="0" role="img" aria-label="Team photo of every wallet on the roster. Use the arrow keys to pick a player."></canvas><div class="card" id="card"></div></div>
+ <div class="sr" aria-live="polite" id="live"></div>
+</div>
+
+<section class="list" id="today"><div class="in">
+ <div class="head"><div><h2>Today’s roster</h2><p class="lead" id="when"></p></div><label class="sr" for="old">Open an older list</label><select id="old" hidden></select></div>
+ <table><thead><tr><th><button data-k="0">No.</button></th><th><button data-k="1">Wallet</button></th><th><button data-k="2">Profit, SOL</button></th><th><button data-k="3">Coins</button></th><th><button data-k="4">Usual hold</button></th></tr></thead><tbody id="rows"></tbody></table>
+ <div class="more"><button id="all" hidden></button></div>
+</div></section>
+
+<section class="moves" id="moves">
+ <div class="in1 dark"><h2>Called up</h2><p class="lead" id="upt"></p><ul class="squad" id="up"></ul></div>
+ <div class="out1 dark"><h2>Cut</h2><p class="lead" id="cutt"></p><ul class="squad" id="cut"></ul></div>
+</section>
+
+<section class="res" id="result"><div class="in" id="res"></div></section>
+
+<section id="rules"><div class="in"><h2>How players are picked</h2>
+ <ul class="rules">
+  <li><b>Up at least 10 SOL</b>Counted over the wallet’s whole pump.fun record, SOL out minus SOL in.</li>
+  <li><b>Profit taken on 3 or more coins</b>One lucky coin does not make a trader.</li>
+  <li><b>Traded in the last 20 days</b>A wallet that goes quiet is cut.</li>
+  <li><b>No bots</b>Under 300 trades a day, and less than half of its new coins bought in the launch block.</li>
+  <li><b>Holds for a minute or more</b>Faster wallets are gone before you can open the alert.</li>
+  <li><b>No supply sellers</b>Wallets that mostly sell tokens they never bought are out. That catches many devs, not all of them.</li>
+ </ul></div></section>
+
+<section class="exp dark" id="export"><div class="in"><h2>Take the list with you</h2>
+ <div class="ways">
+  <div><h3>pump.fun</h3><p>Address and name on every line. Paste it into the bulk wallet import.</p><button class="hot" data-copy="named">Copy with names</button></div>
+  <div><h3>Addresses only</h3><p>One address per line, for importers that do not take names.</p><button data-copy="plain">Copy addresses</button></div>
+  <div><h3>CSV file</h3><p>Two columns, address and name. Opens in any spreadsheet.</p><button data-copy="csv">Download CSV</button></div>
+ </div></div></section>
+</main>
+<footer><span class="name">ROSTER</span><span>Trade data from <a href="https://pumpdata.fun">pumpdata.fun</a></span><a href="/docs">Docs</a><a data-x hidden>X</a><span data-ca hidden></span><span>Not affiliated with pump.fun. Not financial advice.</span></footer>
+<script type="module" src="/home.js"></script>
+</body></html>

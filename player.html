@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Player card | ROSTER</title>
+<meta name="description" content="One wallet on the ROSTER, its jersey and its record."><link rel="icon" href="/brand/icon.png"><link rel="stylesheet" href="/style.css">
+<style>.p{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:30px 60px;align-items:center;padding-top:28px;min-height:78svh}
+canvas{width:100%;height:auto;display:block}.addr{overflow-wrap:anywhere;margin:14px 0 22px}.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+dl{display:grid;grid-template-columns:1fr auto;margin:0;font-size:19px}dt,dd{margin:0;padding:9px 0;border-top:2px solid var(--ink)}dd{font-weight:700;text-align:right}
+@media(max-width:760px){.p{grid-template-columns:1fr}}</style></head><body>
+<nav class="bar"><a class="name" href="/">ROSTER</a><a href="/#today">Today’s roster</a><a href="/docs">Docs</a><a data-x hidden>X</a></nav>
+<main><section class="p"><canvas id="pic" width="1600" height="900" role="img"></canvas><div><h1 id="t" style="font-size:clamp(30px,4vw,60px)"></h1><p class="addr" id="a"></p><dl id="d"></dl><div class="btns" id="b" hidden><button class="hot" id="save">Save the picture</button><a class="btn" id="post" target="_blank" rel="noopener">Post on X</a></div></div></section></main>
+<footer><span class="name">ROSTER</span><span>Trade data from <a href="https://pumpdata.fun">pumpdata.fun</a></span><a href="/docs">Docs</a></footer>
+<script type="module" src="/player.js"></script></body></html>
